@@ -1,0 +1,25 @@
+# Agent
+langgraph
+langchain-core
+langchain-ollama
+langchain-google-genai
+
+# Data and APIs
+requests
+pandas
+pydantic
+python-dotenv
+
+# Sponsor matching
+rapidfuzz
+
+# CV parsing and embeddings (all local and free)
+pypdf
+sentence-transformers
+faiss-cpu
+
+# UI
+streamlit
+
+# Tests
+pytest
