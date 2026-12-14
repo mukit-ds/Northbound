@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+.idea/
+
+# Secrets and API keys
+.env
+.streamlit/secrets.toml
+
+# Private data (CV, databases, embeddings)
+cv/
+*.db
+*.sqlite
+*.sqlite3
+*.faiss
+*.index
+
+# Downloaded datasets (large, re-downloadable)
+data/raw/
+
+# OS files
+.DS_Store
+Thumbs.db
