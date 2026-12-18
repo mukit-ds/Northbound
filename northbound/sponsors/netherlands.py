@@ -21,6 +21,7 @@ MAX_AGE_DAYS = 30  # the IND updates the register once a month
 HEADERS = {"User-Agent": "Northbound-job-agent/0.1 (personal project)"}
 
 MATCH_THRESHOLD = 90  # 0-100. Higher = stricter, fewer false matches.
+SHORT_NAME_LEN = 9  # shorter names must match exactly: one wrong letter means a different company
 SOURCE = "IND public register (Work)"
 
 # Words that carry no identity and differ between job posts and the register.
@@ -83,8 +84,9 @@ def check(company: str, job: Job) -> Verdict:
     names, rows = _index()
     query = normalize(company)
     if query:
+        cutoff = 100 if len(query) < SHORT_NAME_LEN else MATCH_THRESHOLD
         hit = process.extractOne(
-            query, names, scorer=fuzz.token_sort_ratio, score_cutoff=MATCH_THRESHOLD
+            query, names, scorer=fuzz.token_sort_ratio, score_cutoff=cutoff
         )
         if hit is not None:
             _, score, i = hit

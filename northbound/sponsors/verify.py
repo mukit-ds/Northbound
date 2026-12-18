@@ -3,7 +3,7 @@ import sqlite3
 
 from northbound.db.database import get_connection
 from northbound.fetchers.base import Job
-from northbound.sponsors import netherlands, signals  # noqa: F401 (importing registers the checkers)
+from northbound.sponsors import netherlands, signals, uk  # noqa: F401 (importing registers the checkers)
 from northbound.sponsors.base import Verdict, check_job, supported_countries
 from northbound.sponsors.countries import detect_country
 from northbound.sponsors.signals import analyse
