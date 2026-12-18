@@ -9,6 +9,8 @@ requests
 pandas
 pydantic
 python-dotenv
+beautifulsoup4
+lxml
 
 # Sponsor matching
 rapidfuzz

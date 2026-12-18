@@ -22,10 +22,12 @@ CREATE TABLE IF NOT EXISTS jobs (
 CREATE TABLE IF NOT EXISTS verdicts (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     job_id        INTEGER NOT NULL UNIQUE REFERENCES jobs(id) ON DELETE CASCADE,
-    register      TEXT NOT NULL,
+    country       TEXT,
+    verdict       TEXT NOT NULL CHECK (verdict IN ('registered', 'likely', 'unknown')),
+    source        TEXT NOT NULL,
     matched_name  TEXT,
     match_score   REAL,
-    verdict       TEXT NOT NULL CHECK (verdict IN ('sponsor', 'not_found', 'unclear')),
+    signals       TEXT,
     checked_at    TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
