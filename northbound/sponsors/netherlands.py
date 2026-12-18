@@ -11,6 +11,7 @@ from rapidfuzz import fuzz, process
 
 from northbound.fetchers.base import Job
 from northbound.sponsors.base import Verdict, register_checker
+from northbound.sponsors.signals import analyse
 
 # Official IND register for the "Work" purpose (includes highly skilled migrants).
 # Check this page is still current before relying on it.
@@ -96,8 +97,13 @@ def check(company: str, job: Job) -> Verdict:
                 match_score=round(score, 1),
                 signals=[f"KVK {kvk}"],
             )
-    return Verdict(country="NL", verdict="unknown", source=f"{SOURCE}: no match")
-
+    extra = analyse("NL", job)
+    return Verdict(
+        country="NL",
+        verdict="unknown",
+        source=f"{SOURCE}: no match",
+        signals=extra.signals,
+    )
 
 if __name__ == "__main__":
     print(f"Register size: {len(load_register())}")
